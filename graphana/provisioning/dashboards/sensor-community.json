@@ -1,0 +1,138 @@
+{
+  "uid": "sensor-sensei",
+  "title": "Sensor Sensei - Sensor Community",
+  "tags": ["sensor", "community", "lora"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "1m",
+  "templating": {
+    "list": [
+      {
+        "name": "sensor_id",
+        "type": "textbox",
+        "label": "Sensor ID",
+        "hide": 0,
+        "query": "",
+        "current": {
+          "text": "00000",
+          "value": "00000"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "PM2.5",
+      "gridPos": { "x": 0, "y": 0, "w": 12, "h": 8 },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "sensorcommunity"
+          },
+          "type": "json",
+          "source": "url",
+          "format": "timeseries",
+          "url": "https://data.sensor.community/airrohr/v1/sensor/${sensor_id}/",
+          "root_selector": "$",
+          "columns": [
+            { "selector": "timestamp", "text": "time", "type": "time" },
+            {
+              "selector": "sensordatavalues[?(@.value_type=='P2')].value | [0]",
+              "text": "value",
+              "type": "number"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "PM10",
+      "gridPos": { "x": 12, "y": 0, "w": 12, "h": 8 },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "sensorcommunity"
+          },
+          "type": "json",
+          "source": "url",
+          "format": "timeseries",
+          "url": "https://data.sensor.community/airrohr/v1/sensor/${sensor_id}/",
+          "root_selector": "$",
+          "columns": [
+            { "selector": "timestamp", "text": "time", "type": "time" },
+            {
+              "selector": "sensordatavalues[?(@.value_type=='P1')].value | [0]",
+              "text": "value",
+              "type": "number"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Temperature",
+      "gridPos": { "x": 0, "y": 8, "w": 12, "h": 8 },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "sensorcommunity"
+          },
+          "type": "json",
+          "source": "url",
+          "format": "timeseries",
+          "url": "https://data.sensor.community/airrohr/v1/sensor/${sensor_id}/",
+          "root_selector": "$",
+          "columns": [
+            { "selector": "timestamp", "text": "time", "type": "time" },
+            {
+              "selector": "sensordatavalues[?(@.value_type=='temperature')].value | [0]",
+              "text": "value",
+              "type": "number"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Humidity",
+      "gridPos": { "x": 12, "y": 8, "w": 12, "h": 8 },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "sensorcommunity"
+          },
+          "type": "json",
+          "source": "url",
+          "format": "timeseries",
+          "url": "https://data.sensor.community/airrohr/v1/sensor/${sensor_id}/",
+          "root_selector": "$",
+          "columns": [
+            { "selector": "timestamp", "text": "time", "type": "time" },
+            {
+              "selector": "sensordatavalues[?(@.value_type=='humidity')].value | [0]",
+              "text": "value",
+              "type": "number"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

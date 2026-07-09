@@ -1,0 +1,10 @@
+apiVersion: 1
+
+providers:
+  - name: sensor-sensei
+    folder: "Sensor Sensei"
+    type: file
+    disableDeletion: true
+    editable: true
+    options:
+      path: /etc/grafana/provisioning/dashboards

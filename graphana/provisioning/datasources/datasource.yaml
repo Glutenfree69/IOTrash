@@ -1,0 +1,10 @@
+apiVersion: 1
+
+datasources:
+  - name: sensorcommunity
+    uid: sensorcommunity
+    type: yesoreyeram-infinity-datasource
+    access: proxy
+    isDefault: true
+    jsonData:
+      timeoutInSeconds: 30
